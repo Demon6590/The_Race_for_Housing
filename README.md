@@ -95,51 +95,53 @@
 
 ```mermaid 
 flowchart TB
-    subgraph Presentation ["Слой представления (Presentation Layer)"]
+    subgraph Presentation [ Слой представления (Presentation Layer) ]
         direction LR
-        UI["Пользовательский интерфейс (UI)"]
-        API["API-контроллеры"]
+        UI[ Пользовательский интерфейс (UI) ]
+        API[ API-контроллеры ]
         UI <--> API
     end
 
-    subgraph Application ["Пользовательский уровень (Application Layer)"]
+    subgraph Application [ Пользовательский уровень (Application Layer) ]
         direction TB
-        SessionSrv["Управление игровой сессией"]
-        EventSrv["Сервис событий"]
-        AllianceSrv["Сервис союзов"]
-        BattleSrv["Сервис боя"]
-        EndingSrv["Сервис финала"]
-        DTO["DTO-модели"]
+        SessionSrv[ Управление игровой сессией ]
+        EventSrv[ Сервис событий ]
+        AllianceSrv[ Сервис союзов ]
+        BattleSrv[ Сервис боя ]
+        EndingSrv[ Сервис финала ]
+        DTO[ DTO-модели ]
     end
 
-    subgraph Domain ["Доменный уровень (Domain Layer)"]
+    subgraph Domain [ Доменный уровень (Domain Layer) ]
         direction TB
-        Race["Гонка / Игровой мир (GameState)"]
-        Char["Персонаж (базовый класс)"]
-        Player["Игрок"]
-        NPC["NPC"]
-        Stand["Стенд"]
-        Alliance["Союз"]
-        Battle["Битва"]
-        Event["Событие"]
-        Choice["Вариант выбора"]
-        Effect["Эффект / Последствие"]
+        Race[ Гонка / Игровой мир (GameState) ]
+        Char[ Персонаж (базовый класс) ]
+        Player[ Игрок ]
+        NPC[ NPC ]
+        Stand[ Стенд ]
+        StatsEnum[ Характеристики / Stats (Enum) ]
+        Alliance[ Союз ]
+        Battle[ Битва ]
+        Event[ Событие ]
+        Choice[ Вариант выбора ]
+        Effect[ Эффект / Последствие ]
 
-        Player -- "наследует" --> Char
-        NPC -- "наследует" --> Char
-        Stand -- "привязан к" --> Player
-        Stand -- "привязан к" --> NPC
-        Alliance -- "связывает" --> Char
-        Choice -- "принадлежит" --> Event
-        Effect -- "вызывается при" --> Choice
-        Race -- "содержит" --> Char
-        Race -- "управляет" --> Alliance
+        Player -- наследует --> Char
+        NPC -- наследует --> Char
+        Stand -- привязан к --> Player
+        Stand -- привязан к --> NPC
+        Stand -- использует --> StatsEnum
+        Alliance -- связывает --> Char
+        Choice -- принадлежит --> Event
+        Effect -- вызывается при --> Choice
+        Race -- содержит --> Char
+        Race -- управляет --> Alliance
     end
 
-    subgraph Infrastructure ["Инфраструктурный уровень (Infrastructure Layer)"]
+    subgraph Infrastructure [ Инфраструктурный уровень (Infrastructure Layer) ]
         direction LR
-        Repo["Репозитории<br/>(EventRepository, SessionRepository)"]
-        DB[("База данных (MongoDB)")]
+        Repo[ Репозитории<br/>(EventRepository, SessionRepository) ]
+        DB[( База данных (MongoDB) )]
         Repo <--> DB
     end
 
