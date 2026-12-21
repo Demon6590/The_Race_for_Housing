@@ -25,4 +25,13 @@ public abstract class Character
             _stand = stand;
         }
     }
+    
+    public bool isAlive() 
+    {
+        if (_healthier <= 0)
+        {
+            return false
+        }
+        return true;
+    }
 }
