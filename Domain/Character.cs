@@ -3,11 +3,11 @@
 public abstract class Character
 {
     
-    protected string _lastName { get; }
-    protected string _firstName { get; }
+    protected string _lastName { get; private set;}
+    protected string _firstName { get; private set;}
     protected Stand? _stand { get; private set; }
-    protected int _healthier { get; }
-    protected int _stamina { get; }
+    protected int _healthier { get; private set;}
+    protected int _stamina { get; private set;}
 
     public Character(string lastName, string firstName, int healthier, int stamina, Stand? stand = null)
     {
