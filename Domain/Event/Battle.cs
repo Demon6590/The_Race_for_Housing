@@ -2,28 +2,26 @@ namespace Domain;
 
 public class Battle
 {
-    public Character _Player { get; private set; }
-    public Character _NPS { get; private set; }
+    public Player Player { get; private set; } 
+    public NPC Npc { get; private set; } 
 
-
-    public Character Victory()
+    public Battle(Player player, NPC npc)
     {
-        if (!_Player.isAlive)
-        {
-            return _NPS;
-        }
-
-        if (!_NPS.isAlive)
-        {
-            return _Player
-        }
-
-        if (_Player.isAlive && _NPS.isAlive)
-        {
-            return null;
-        }
-        
-        
+        Player = player;
+        Npc = npc;
     }
+
+    public Character? Victory() 
+    { 
+        if (!Player.IsAlive) 
+        { 
+            return Npc; 
+        } 
+        
+        if (!Npc.IsAlive) 
+        { 
+            return Player; 
+        } 
+    } 
     
 }
